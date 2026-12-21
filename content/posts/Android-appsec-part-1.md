@@ -1,9 +1,12 @@
 ---
 title: "Android Application Security"
-images: ["/android_injured.png"]
+images: ["/covers/android-appsec.png"]
 date: 2021-11-20T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/android-appsec.png"
+featuredImagePreview: "/covers/android-appsec.png"
+featuredImageLightgallery: true
 authors: [Thuri]
 tags: ["mobilesec", "android", "appsec"]
 summary: "Android application security is an important aspect in developer workflow in ensuring confidentiality, integrity and availability of an application."
@@ -19,6 +22,17 @@ code:
 Android application security is an important aspect in developer workflow in ensuring confidentiality, integrity and availability of an application. This article showcases various security concepts and application weaknesses that can be exploited by an attacker.
 
 For demo purposes, android application used to demonstrate different security concepts and weaknesses such as hardcoded secrets, weak cryptographic implementations, misconfigurations, webview vulnerabilities, etc is `InjuredAndroid` by [@B3nac](https://twitter.com/B3nac). The application can be downloaded from either [playstore](https://play.google.com/store/apps/details?id=b3nac.injuredandroid) or author's [github](https://github.com/B3nac/InjuredAndroid) repository.
+
+Each level follows the same analysis loop:
+
+{{< mermaid >}}
+flowchart LR
+    A["APK"] --> B["JADX decompile"]
+    B --> C["Find flag check or exported component"]
+    C --> D["Trigger from adb, Intent, or UI"]
+    D --> E["Flag accepted"]
+{{< /mermaid >}}
+
 
 Downloaded application can be either installed in an physical android device or Emulator.Run the `adb` command below to install application to either emulator or android phone.
 

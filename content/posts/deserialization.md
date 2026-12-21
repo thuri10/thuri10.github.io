@@ -1,10 +1,13 @@
 ---
 title: "Insecure Deserialization Basics"
-images: ["/deserialization/image.png"]
+images: ["/covers/deserialization.png"]
 date: 2025-09-03T00:59:32+03:00
 draft: false
 authors: [Thuri]
 lightgallery: true
+featuredImage: "/covers/deserialization.png"
+featuredImagePreview: "/covers/deserialization.png"
+featuredImageLightgallery: true
 tags: ["appsec", "websec", "portswigger", "java"]
 summary: "Insecure deserialization occurs when attacker-controlled data is deserialized by the website, allowing an attacker to manipulate serialized objects in order to pass harmful data."
 toc:
@@ -21,6 +24,17 @@ Serialization is the process of converting memory objects into a text or binary 
 Insecure deserialization occurs when attacker-controlled data is deserialized by the website, allowing an attacker to manipulate serialized objects in order to pass harmful data.
 
 The vulnerabilities due to insecure deserialization of attacker-controlled data can lead to Remote Code Execution (RCE), Privilege Escalation, Arbitrary class access, and even Denial of Service (DoS) attacks. The deserialization attacks of today are also made possible due to the higher number of dependencies and frameworks that exist in modern websites. This dependency creates a problem of massive Classes and Objects as they increase the attack surface.
+
+Serialization crosses a trust boundary in both directions:
+
+{{< mermaid >}}
+flowchart LR
+    O["Application object"] -->|serialize| S["Text or binary blob"]
+    S -->|untrusted input| D["unserialize / readObject"]
+    D --> G["Magic methods and gadget chain"]
+    G --> I["RCE, privilege escalation, or DoS"]
+{{< /mermaid >}}
+
 
 > [!TIP]
 > When hunting for Insecure Deserialization, look for user-controlled data passed into the website that resembles serialized data.

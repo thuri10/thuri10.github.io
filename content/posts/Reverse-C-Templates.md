@@ -1,9 +1,12 @@
 ---
 title: "Reversing Basic c++ Templates"
-images: ["/ost2/sub_func1.png"]
+images: ["/covers/reverse-cpp-templates.png"]
 date: 2022-07-16T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/reverse-cpp-templates.png"
+featuredImagePreview: "/covers/reverse-cpp-templates.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["ost2", "reverse", "c++"]
 summary: "Template is a c++ entity that accepts different data types but performs the same functionality."
@@ -30,6 +33,18 @@ A Template is a c++ entity that accepts different data types but performs the sa
 ## Lab Analysis
 
 For solving the questions, I used an approach of first reading questions and then reverse engineering those functions only. This ensured I only reversed functions important to our analysis.
+
+When comparing two functions, the check is mostly about shape:
+
+{{< mermaid >}}
+flowchart TD
+    A["Candidate function"] --> B{"Same operation?"}
+    B -->|no| X["Different function"]
+    B -->|yes| C{"Same parameter count and types?"}
+    C -->|no| X
+    C -->|yes| D["Likely same template instantiation"]
+{{< /mermaid >}}
+
 
 ## Question 1
 

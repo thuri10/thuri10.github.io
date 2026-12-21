@@ -1,9 +1,12 @@
 ---
 title: "RopEmporium - Write"
-images: ["/ropemporium/stack.png"]
+images: ["/covers/rop-write4.png"]
 date: 2021-12-17T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/rop-write4.png"
+featuredImagePreview: "/covers/rop-write4.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["rop", "RopEmporium"]
 series: ["ROP Emporium"]
@@ -167,6 +170,19 @@ Last is a find a gadget that will aid in passing an argument to the `print_file`
 ```
 
 Now we have three separate rop gadgets, which we can chain together to get a fully working rop chain. This chain will enable us to read the file content of the **flag.txt** and display output to the console.
+
+The chain writes the filename into `.bss` first, then passes its address to `print_file`:
+
+{{< mermaid >}}
+flowchart LR
+    A["pop r14; pop r15; ret"] --> B["r14 = .bss, r15 = flag.txt"]
+    B --> C["mov [r14], r15; ret"]
+    C --> D[".bss now holds flag.txt"]
+    D --> E["pop rdi; ret"]
+    E --> F["rdi = .bss"]
+    F --> G["print_file(rdi)"]
+{{< /mermaid >}}
+
 
 A fully working ropchain exploit code of the challenge is,
 

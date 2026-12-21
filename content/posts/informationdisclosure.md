@@ -1,9 +1,12 @@
 ---
 title: "Information Disclosure"
-images: ["/websec/disclosure/lab1.png"]
+images: ["/covers/information-disclosure.png"]
 date: 2022-10-31T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/information-disclosure.png"
+featuredImagePreview: "/covers/information-disclosure.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["websec", "disclosure", "portswigger"]
 summary: "Information disclosure is a web vulnerability that allows leakage of sensitive information to it's users. Information leaked may include other user's sensitive information, passwords and username, Intellectual property, source code, etc depending on the context of the application."
@@ -19,6 +22,17 @@ description: "Information disclosure is a web vulnerability that allows leakage 
 Information disclosure is a web vulnerability that allows leakage of sensitive information to it's users. Information leaked may include other user's sensitive information, passwords and username, Intellectual property, source code, etc depending on the context of the application.
 
 To understand impact of the information disclosure vulnerabilities, we solve **portswigger** information disclosure labs.
+
+Where the labs find the leaked data:
+
+{{< mermaid >}}
+flowchart LR
+    A["Error messages"] --> F["Framework version and stack details"]
+    B["Debug pages"] --> S["SECRET_KEY and environment variables"]
+    C["Backup files"] --> C2["Source code and hardcoded credentials"]
+    D["Version control history"] --> C2
+{{< /mermaid >}}
+
 
 ## Lab1 - Information disclosure in error messages
 

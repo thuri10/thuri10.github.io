@@ -1,9 +1,12 @@
 ---
 title: "GraphQL Vulnerabilities"
-images: ["/graphql/graphql_introspection.png"]
+images: ["/covers/vulnerable-graphql.png"]
 date: 2022-12-15T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/vulnerable-graphql.png"
+featuredImagePreview: "/covers/vulnerable-graphql.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["websec", "graphql"]
 summary: "GraphQL is an open source, data query and manipulation language for APIs. It enables serving API data for both mobile and web applications. GraphQL is an alternative to REST and grPc."
@@ -18,6 +21,17 @@ description: "GraphQL is an open source, data query and manipulation language fo
 GraphQL is an open source, data query and manipulation language for APIs. It enables serving API data for both mobile and web applications. GraphQL is an alternative to REST and grPc.
 GraphQL vulnerabilities include Denial of Service, Information Disclosure, Code Execution, Injection, Authorization Bypass and File Traversal.
 Damn Vulnerable GraphQL Application DVGA is a deliberately weak and insecure implementation of Graphql that provides a safe environment to learn various graphql security issues and how to test them.
+
+The lab path goes from schema discovery to abusing individual fields:
+
+{{< mermaid >}}
+flowchart LR
+    A["Find endpoint"] --> B["Introspection"]
+    B --> C["Schema and field suggestions"]
+    C --> D["Injection, SSRF, XSS, SQLi"]
+    C --> E["JWT and authorization bypass"]
+{{< /mermaid >}}
+
 
 ## Reconnaissance
 

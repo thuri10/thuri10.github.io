@@ -1,9 +1,12 @@
 ---
 title: "RopEmporium - Ret2CSU"
-images: ["/ropemporium/stack.png"]
+images: ["/covers/rop-ret2csu.png"]
 date: 2021-12-20T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/rop-ret2csu.png"
+featuredImagePreview: "/covers/rop-ret2csu.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["rop", "RopEmporium"]
 series: ["ROP Emporium"]
@@ -174,6 +177,19 @@ mov    rsi,r14
 mov    edi,r13d
 call   QWORD PTR [r12+rbx*8]
 ```
+
+The `__libc_csu_init` gadgets split the work in two:
+
+{{< mermaid >}}
+flowchart LR
+    A["pop rbx; rbp; r12; r13; r14; r15; ret"] --> B["load r13, r14, r15"]
+    B --> C["mov rdx,r15; mov rsi,r14; mov edi,r13d; call [r12+rbx*8]"]
+    C --> D["rdi = 0xdeadbeefdeadbeef"]
+    C --> E["rsi = 0xcafebabecafebabe"]
+    C --> F["rdx = 0xd00df00dd00df00d"]
+    C --> G["ret2win(rdi, rsi, rdx)"]
+{{< /mermaid >}}
+
 
 From the above code, we are now able to control the **rdx, rsi and edi** registers.The call in the second stage gadgets, calculates the destination address of our code.
 

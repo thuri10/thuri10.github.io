@@ -1,9 +1,12 @@
 ---
 title: "RemcosRat Malware Analysis"
-images: ["/mal/remcosrat/chain.jpeg"]
+images: ["/covers/remcosrat-macros.png"]
 date: 2022-01-25T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/remcosrat-macros.png"
+featuredImagePreview: "/covers/remcosrat-macros.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["remcosrat", "malware"]
 toc:
@@ -20,6 +23,24 @@ RemcosRAT is a Fileless multi-stage malware that is distributed through maliciou
 {{< image src="/mal/remcosrat/chain.jpeg" caption="Infection Chain" alt="Infection Chain" >}}
 
 The infection chain start through phishing of the targets through mail services and the final payload of the infection chain is the used for communicating through TCP port 10174 as shown in the image.
+
+The chain from the exported HTTP objects looks like this:
+
+{{< mermaid >}}
+flowchart LR
+    A["Phishing email"] --> B["Excel macro"]
+    B --> C["misc.vbs"]
+    C --> D["PowerShell downloader"]
+    D --> E["atcn.jpg"]
+    E --> F["calient.jpg"]
+    F --> G["RemcosRAT"]
+    G --> H["C2 on TCP 10174"]
+{{< /mermaid >}}
+
+{{< admonition note "Extensions are not file types" >}}
+`atcn.jpg` and `calient.jpg` are not images. `file` reports them as ASCII text, and they carry the obfuscated PowerShell/XSL stages.
+{{< /admonition >}}
+
 
 The samples and IOC can be downloaded from malware-traffic-analysis website [RemcosRat sample](https://www.malware-traffic-analysis.net/2022/01/04/index.html).
 

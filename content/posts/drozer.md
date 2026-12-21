@@ -1,10 +1,13 @@
 ---
 title: "Drozer Security Testing Framework"
-images: ["/drozer/drozer1.png"]
+images: ["/covers/drozer.png"]
 date: 2024-03-30T11:37:15+03:00
 draft: false
 authors: [Thuri]
 lightgallery: true
+featuredImage: "/covers/drozer.png"
+featuredImagePreview: "/covers/drozer.png"
+featuredImageLightgallery: true
 tags: ["drozer", "android", "appsec"]
 toc:
     enable: true
@@ -19,6 +22,22 @@ description: "Drozer is an Android security test framework developed by WithSecu
 Drozer is an Android security framework developed by [WithSecure Labs](https://labs.withsecure.com/home) to test security vulnerabilities in applications and devices by assuming the role of an app and interaction with Android Runtime, other app's IPC endpoints, and the underlying Operating System.
 
 The drozer helps reduce the time taken for security testing by automating tedious and repetitive tasks.
+
+The client and agent talk over a forwarded TCP port:
+
+{{< mermaid >}}
+sequenceDiagram
+    participant H as Host drozer client
+    participant ADB as adb forward
+    participant A as Drozer agent
+    participant T as Target app and Android
+    H->>ADB: drozer console connect
+    ADB->>A: tcp:31415
+    A->>T: query components and IPC
+    T-->>A: component details
+    A-->>H: module output
+{{< /mermaid >}}
+
 
 ## Installation
 

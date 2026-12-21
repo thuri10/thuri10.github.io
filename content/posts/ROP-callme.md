@@ -1,9 +1,12 @@
 ---
 title: "RopEmporium - callme"
-images: ["/ropemporium/callme_bug.png"]
+images: ["/covers/rop-callme.png"]
 date: 2021-12-20T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/rop-callme.png"
+featuredImagePreview: "/covers/rop-callme.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["rop", "RopEmporium"]
 series: ["ROP Emporium"]
@@ -29,6 +32,27 @@ The program needs make consecutive calls to a function with three arguments in o
 
 > [!note]
 > You must call the callme_one(), callme_two() and callme_three() functions in that order, each with the arguments 0xdeadbeef, 0xcafebabe, 0xd00df00d e.g. callme_one(0xdeadbeef, 0xcafebabe, 0xd00df00d) to print the flag. For the x86_64 binary double up those values, e.g. callme_one(0xdeadbeefdeadbeef, 0xcafebabecafebabe, 0xd00df00dd00df00d)
+
+Each call needs the same three arguments, and the calls have to happen in order:
+
+{{< mermaid >}}
+sequenceDiagram
+    participant R as ROP chain
+    participant P as PLT
+    participant L as libcallme.so
+    R->>P: callme_one(deadbeefdeadbeef, cafebabecafebabe, d00df00dd00df00d)
+    P->>L: call
+    R->>P: callme_two(deadbeefdeadbeef, cafebabecafebabe, d00df00dd00df00d)
+    P->>L: call
+    R->>P: callme_three(deadbeefdeadbeef, cafebabecafebabe, d00df00dd00df00d)
+    P->>L: call
+    L-->>R: flag
+{{< /mermaid >}}
+
+{{< admonition tip "x86_64 argument registers" >}}
+The first three integer arguments go in `rdi`, `rsi`, and `rdx`. That is why the chain needs a gadget that pops all three before each `callme_*` call.
+{{< /admonition >}}
+
 
 check the binary protections enabled on the `callme` binary, only **NX**( Not Executable) is enabled on the binary as shown below.
 

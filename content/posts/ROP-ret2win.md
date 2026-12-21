@@ -1,9 +1,12 @@
 ---
 title: "RopEmporium - ret2win"
-images: ["/ropemporium/stack.png"]
+images: ["/covers/rop-ret2win.png"]
 date: 2021-12-20T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/rop-ret2win.png"
+featuredImagePreview: "/covers/rop-ret2win.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["rop", "RopEmporium"]
 series: ["ROP Emporium"]
@@ -20,6 +23,17 @@ description: "This challenge is classical pwn challenge of overwriting the retur
 > Locate a method that you want to call within the binary. Call it by overwriting a saved return address on the stack.This challenge is classical pwn challenge of overwriting the return address with desired address you want to return to.
 
 The binaries for the challenges can be downloaded from the author`s website [ropemporium](https://ropemporium.com).The goal of the first challenge is to call the **ret2win** function.
+
+The overwrite layout is short:
+
+{{< mermaid >}}
+flowchart LR
+    B["32-byte buffer"] --> RBP["8-byte saved RBP"]
+    RBP --> RET["8-byte return address"]
+    RET --> WIN["ret2win at 0x400756"]
+    WIN --> FLAG["prints the flag"]
+{{< /mermaid >}}
+
 
 After downloading the binary, the first is to check binary protection is enabled on the binary using `checksec` utility.
 

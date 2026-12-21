@@ -1,9 +1,12 @@
 ---
 title: "Redliner - Information Stealer Analysis"
-images: ["/redline/redliner.png"]
+images: ["/covers/redline-stealer.png"]
 date: 2022-02-07T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/redline-stealer.png"
+featuredImagePreview: "/covers/redline-stealer.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["malware", "redline"]
 toc:
@@ -20,6 +23,18 @@ description: "RedLine malware is an information stealer written in C# targeting 
 Redline malware is an Information Stealer written in c#, targeting windows victims. It is used for gathering victims information ranging from the Browser cookies, saved credentials, Discord tokens, OS information,Languages, VPN profiles, Installed Programs and Network configurations.
 
 The malware is capable of downloading additional malware from its C2 servers.
+
+The analysis path through both stages:
+
+{{< mermaid >}}
+flowchart TD
+    A["Stage 1 .NET loader"] --> B["Stage 2 payload"]
+    B --> C["Language and region check"]
+    C --> D["Decrypt C2 address"]
+    D --> E["Browser, FileZilla, VPN, installed programs, system data"]
+    E --> F["Exfiltration to C2"]
+{{< /mermaid >}}
+
 
 ## Stage1 - Loader Analysis
 

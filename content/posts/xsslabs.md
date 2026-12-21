@@ -1,9 +1,12 @@
 ---
 title: "Cross-Site Scripting Basics: Portswigger XSS Labs"
-images: ["/xsslabs/lab intruder.png"]
+images: ["/covers/xss-labs.png"]
 date: 2025-08-21T12:59:32+03:00
 draft: false
 lightgallery: true
+featuredImage: "/covers/xss-labs.png"
+featuredImagePreview: "/covers/xss-labs.png"
+featuredImageLightgallery: true
 authors: [Thuri]
 tags: ["appsec", "websec", "portswigger", "xss"]
 summary: "Cross-site scripting (XSS) is a web security vulnerability that allows an attacker to compromise interactions that users have with the vulnerable application."
@@ -26,6 +29,16 @@ The three main types of XSS are:
 3. `DOM-based XSS`: Where a vulnerability exists in the client-side.
 
 This blog is an attempt to solve the [Portswigger Academy XSS labs](https://portswigger.net/web-security/cross-site-scripting#what-is-cross-site-scripting-xss) and refresh my knowledge on the vulnerability class.
+
+Most of the labs come down to tracing a source into a sink:
+
+{{< mermaid >}}
+flowchart LR
+    S["Source: URL, form, or stored input"] --> F{"Filtering or encoding?"}
+    F -->|none or bypassed| K["Sink: HTML, attribute, JS string, DOM"]
+    K --> X["Script executes in the victim's browser"]
+{{< /mermaid >}}
+
 
 ## XSS labs
 

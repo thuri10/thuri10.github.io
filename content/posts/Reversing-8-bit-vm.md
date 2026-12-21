@@ -1,9 +1,12 @@
 ---
 title: "Reversing 8-bit Virtual VM"
-images: ["/mal/vmq.png"]
+images: ["/covers/reversing-8-bit-vm.png"]
 date: 2021-12-07T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/reversing-8-bit-vm.png"
+featuredImagePreview: "/covers/reversing-8-bit-vm.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["malware", "reverse", "ctf"]
 summary: "vm1.exe implements a simple 8-bit virtual machine (VM) to try and stop reverse engineers from retrieving the flag"
@@ -111,6 +114,21 @@ int FUN_00402270(int value1,int value2,int param_3)
   return CONCAT31((int3)((uint)value1 >> 8),1);
 }
 ```
+
+The whole VM loop comes down to three opcodes:
+
+{{< mermaid >}}
+flowchart TD
+    F["fetch 3 bytes at RAM[0xFF + PC]"] --> D{"opcode"}
+    D -->|1| W["RAM[arg2] = arg3"]
+    D -->|2| R["DAT_00404240 = RAM[arg2]"]
+    D -->|3| X["RAM[arg2] ^= DAT_00404240"]
+    W --> N["PC += 3"]
+    R --> N
+    X --> N
+    N --> F
+{{< /mermaid >}}
+
 
 Decompilation of ghidra is not optimal, therefore decompiled code contains some cast which can be fixed by setting correct data types in the functional signatures. Being an easy VM, we implement the logic in python for decryption of contents **_ram.bin_** file.
 

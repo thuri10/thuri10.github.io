@@ -1,9 +1,12 @@
 ---
 title: "RopEmporium - Split"
-images: ["/ropemporium/stack.png"]
+images: ["/covers/rop-split.png"]
 date: 2021-12-17T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/rop-split.png"
+featuredImagePreview: "/covers/rop-split.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["rop", "RopEmporium"]
 series: ["ROP Emporium"]
@@ -134,6 +137,18 @@ Now we need to chain ropchain exploit as shown in the image below.
 {{< image src="/ropemporium/popgadget.png" caption="Rop Chain" alt="Rop Chain" >}}
 
 The goal is to overwrite the return address with the address of **"pop rdi, ret "** and call system function. we need to fill the buffer memory with 32bytes, 8 bytes to overwrite the `rbp` address and 8 bytes to overwrite return address with pop rdi address.
+
+The chain has four pieces:
+
+{{< mermaid >}}
+flowchart LR
+    A["32-byte buffer"] --> B["8-byte saved RBP"]
+    B --> C["pop rdi; ret"]
+    C --> D["address of /bin/cat flag.txt"]
+    D --> E["system@plt"]
+    E --> F["system('/bin/cat flag.txt')"]
+{{< /mermaid >}}
+
 
 Full exploit of split challenge is;
 

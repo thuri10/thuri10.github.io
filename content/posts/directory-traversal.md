@@ -1,9 +1,12 @@
 ---
 title: "Path Traversal Vulnerabilities"
-images: ["/websec/dirtraversal/lab1_imagepath.png"]
+images: ["/covers/directory-traversal.png"]
 date: 2022-10-24T14:27:14Z
 draft: false
 lightgallery: true
+featuredImage: "/covers/directory-traversal.png"
+featuredImagePreview: "/covers/directory-traversal.png"
+featuredImageLightgallery: true
 authors: ["Thuri"]
 tags: ["websec", "traversal", "portswigger"]
 toc:
@@ -21,6 +24,18 @@ Directory traversal is a web vulnerability that allows an attacker to access una
 The files which an attacker can read includes Intellectual property, customer data, code and sensitive file system files such as configuration keys, tokens.
 
 To understand the vulnerability class, we solve `portswigger.net` academy directory traversal labs. PortSwigger Academy helps in providing a playground for testing and learning new web security research techniques.
+
+The labs mostly change one thing: how the server validates the filename.
+
+{{< mermaid >}}
+flowchart TD
+    A["filename parameter"] --> B{"Validation"}
+    B -->|none| C["../etc/passwd"]
+    B -->|strips ../ once| D["....//"]
+    B -->|URL-decodes| E["double-encode %252e"]
+    B -->|must start with /var/www/images| F["/var/www/images/../../../etc/passwd"]
+{{< /mermaid >}}
+
 
 ## Lab1 - Simple case file path traversal
 
