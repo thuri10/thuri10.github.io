@@ -8,7 +8,7 @@ A personal blog documenting vulnerability research, web security, mobile securit
 
 The CI build pins specific versions. Use these for local development:
 
-- **Hugo extended** `0.169.0` (must be the extended variant for Dart Sass support)
+- **Hugo extended** `0.172.4` (must be the extended variant for Dart Sass support)
 - **Dart Sass** `1.107.1`
 - **Go** `1.27.3`
 - **Node.js** `26.13.0`

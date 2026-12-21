@@ -6,7 +6,7 @@ Hugo personal blog using the [DoIt](https://github.com/HEIGE-PCloud/DoIt) theme.
 
 The CI build (`.github/workflows/hugo.yaml`) defines pinned versions:
 
-- **Hugo extended** `0.169.0` — must be the _extended_ variant (needs Dart Sass)
+- **Hugo extended** `0.172.4` — must be the _extended_ variant (needs Dart Sass)
 - **Dart Sass** `1.107.1`
 - **Go** `1.27.3`
 - **Node.js** `26.13.0`
